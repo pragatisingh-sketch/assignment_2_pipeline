@@ -1,0 +1,8 @@
+2026-01-25 15:55:18,828 - INFO - Starting data extraction from API
+2026-01-25 15:55:19,194 - INFO - Successfully extracted 10 records
+2026-01-25 16:52:33,427 - INFO - Starting data transformation
+2026-01-25 16:52:33,431 - INFO - Data transformation completed successfully
+2026-01-25 16:58:05,364 - INFO - Starting data validation
+2026-01-25 16:58:05,367 - INFO - Validation completed. Valid records: 10, Rejected records: 0
+2026-01-25 17:01:06,681 - INFO - Starting data load into SQLite
+2026-01-25 17:01:06,693 - INFO - Inserted 10 records into SQLite
