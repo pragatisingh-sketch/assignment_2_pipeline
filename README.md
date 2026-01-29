@@ -1,79 +1,86 @@
 
-# **A Data Pipeline Project in Python (ETL Pipeline)**
-
-This project demonstrates a **complete ETL (Extract, Transform, Load) data pipeline** built using Python.
-It extracts user data from a public API, processes and validates it, loads it into a SQLite database, and finally generates meaningful business insights.
-
----
 
 ## 🧾 Table of Contents
 
-1. [Overview](#overview)
-2. [Features](#features)
-3. [Data Source](#data-source)
-4. [Installation](#installation)
-5. [Project Structure](#project-structure)
-6. [Pipeline Flowchart](#pipeline-flowchart)
-7. [Usage](#usage)
-8. [Explanation of Each Script](#explanation-of-each-script)
-9. [Database Schema](#database-schema)
-10. [Dependencies](#dependencies)
-11. [Final Outcome](#final-outcome)
-12. [Contact](#contact)
+1. [Overview](#overview)  
+2. [Features](#features)  
+3. [Data Source](#data-source)  
+4. [Installation](#installation)  
+5. [Project Structure](#project-structure)  
+6. [ETL Flowchart](#etl-flowchart)  
+7. [Script-wise Flowcharts](#script-wise-flowcharts)  
+8. [Usage](#usage)  
+9. [Script Responsibility Table](#script-responsibility-table)  
+10. [Database Schema](#database-schema)  
+11. [Dependencies](#dependencies)  
+12. [Final Outcome](#final-outcome)  
+13. [Contact](#contact)  
 
 ---
 
 ## 📌 Overview
 
-This project is a **Python-based data engineering pipeline** that follows the **ETL process**:
+This project is a **Python-based data engineering pipeline** that follows the standard **ETL process**:
 
-* **Extract** user data from an external REST API
-* **Transform & validate** the data into a structured format
-* **Load** the processed data into a SQLite database
-* **Analyze** the data to generate business insights
+- **Extract** data from a REST API  
+- **Transform & validate** raw data  
+- **Load** data into a SQLite database  
+- **Analyze** data using SQL  
 
-The goal of this project is to practice **real-world data pipeline concepts** such as API integration, logging, database operations, and analytics.
+This project demonstrates real-world **data pipeline engineering concepts** such as API integration, logging, validation, database design, and analytics.
 
 ---
 
 ## 🔍 Features
 
-* API-based data extraction
-* CSV-based intermediate storage
-* SQLite database integration
-* Logging for monitoring pipeline execution
-* Business insight generation using SQL
-* Modular & production-style Python scripts
+- REST API data extraction  
+- CSV-based staging layer  
+- SQLite persistent storage  
+- Logging for monitoring pipeline execution  
+- SQL-based business insights  
+- Modular and scalable pipeline design  
 
 ---
 
 ## 🌐 Data Source
 
-The project uses a public REST API:
+Public REST API used:
 
 ```
-https://jsonplaceholder.typicode.com/users
-```
 
-The API provides sample user data including:
+[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)
 
-* User ID
-* Name
-* Email
-* Address (City, Zipcode)
-* Company information
+````
+
+### Data Fields Retrieved
+
+| Field | Description |
+|-----|------------|
+| `id` | User ID |
+| `name` | User full name |
+| `email` | Email address |
+| `address.city` | City |
+| `address.zipcode` | Zipcode |
+| `company.name` | Company name |
 
 ---
 
-## 🚀 Installation
+## 🛠️ Installation
 
 ### 1️⃣ Clone the repository
 
-
+```bash
 git clone https://github.com/pragatisingh-sketch/assignment_2_pipeline.git
 cd assignment_2_pipeline
+````
 
+### 2️⃣ (Optional) Virtual environment
 
+```bash
+python -m venv .venv
+source .venv/bin/activate      # Linux / Mac
+.venv\Scripts\activate         # Windows
+```
 
 ### 3️⃣ Install dependencies
 
@@ -81,31 +88,89 @@ cd assignment_2_pipeline
 pip install -r requirements.txt
 ```
 
+---
 
 ## 🗂️ Project Structure
 
 ```
 assignment_2_pipeline/
-├── .venv/                # Python virtual environment
-├── extract.py            # Extract data from API
-├── load.py               # Load data into SQLite database
-├── insight.py            # Generate business insights
-├── users_raw.csv         # Raw extracted API data
-├── users_validated.csv   # Cleaned & validated data
+├── extract.py            # API data extraction
+├── load.py               # Database loading
+├── insight.py            # Business analytics
+├── users_raw.csv         # Raw extracted data
+├── users_validated.csv   # Cleaned data
 ├── users.db              # SQLite database
-├── pipeline.log          # Pipeline execution logs
-└── README.md             # Project documentation
+├── pipeline.log          # Execution logs
+└── README.md             # Documentation
 ```
 
 ---
 
-## 🔄 Pipeline Flowchart
+## 🔄 ETL Flowchart
+
+```mermaid
+flowchart TD
+    A[Start Pipeline]
+    A --> B[Extract Data from API]
+    B --> C[Save Raw Data to CSV]
+    C --> D[Validate & Transform Data]
+    D --> E[Load into SQLite Database]
+    E --> F[Run SQL Queries]
+    F --> G[Generate Insights]
+    G --> H[End Pipeline]
+```
+
+---
+
+## 🔁 Script-wise Flowcharts
+
+### 📥 extract.py Flow
+
+```mermaid
+flowchart TD
+    A[Start extract.py]
+    A --> B[Send API Request]
+    B --> C{Response OK?}
+    C -- No --> D[Log Error]
+    C -- Yes --> E[Convert JSON to DataFrame]
+    E --> F[Save users_raw.csv]
+    F --> G[Log Success]
+    G --> H[End]
+```
+
+---
+
+### 📦 load.py Flow
+
+```mermaid
+flowchart TD
+    A[Start load.py]
+    A --> B[Read users_validated.csv]
+    B --> C[Create SQLite DB]
+    C --> D[Create users table]
+    D --> E[Insert Records]
+    E --> F[Commit Transaction]
+    F --> G[End]
+```
+
+---
+
+### 📊 insight.py Flow
+
+```mermaid
+flowchart TD
+    A[Start insight.py]
+    A --> B[Connect to SQLite DB]
+    B --> C[Execute SQL Queries]
+    C --> D[Print Insights]
+    D --> E[End]
+```
 
 ---
 
 ## 🧠 Usage
 
-### Step 1️⃣ Extract data
+### Step 1️⃣ Extract Data
 
 ```bash
 python extract.py
@@ -114,11 +179,11 @@ python extract.py
 Creates:
 
 * `users_raw.csv`
-* Logs extraction process in `pipeline.log`
+* Logs in `pipeline.log`
 
 ---
 
-### Step 2️⃣ Load data into SQLite
+### Step 2️⃣ Load Data
 
 ```bash
 python load.py
@@ -127,67 +192,28 @@ python load.py
 Creates:
 
 * `users.db`
-* `users` table inside SQLite
+* `users` table
 
 ---
 
-### Step 3️⃣ Run insights
+### Step 3️⃣ Generate Insights
 
 ```bash
 python insight.py
 ```
 
-Prints business insights directly in the terminal.
+Displays analytics in terminal.
 
 ---
 
-## 🧩 Explanation of Each Script
+## 📋 Script Responsibility Table
 
----
-
-### 📥 `extract.py` — Data Extraction
-
-* Sends GET request to the API
-* Handles API errors safely
-* Converts JSON response to Pandas DataFrame
-* Stores raw data in `users_raw.csv`
-* Uses logging for traceability
-
-**Concepts used:**
-
-* API integration
-* Error handling
-* Logging
-* Data extraction
-
----
-
-### 📦 `load.py` — Data Loading
-
-* Reads `users_validated.csv`
-* Creates SQLite database and table
-* Inserts records using SQL
-* Avoids duplicate entries using `INSERT OR IGNORE`
-
-**Concepts used:**
-
-* SQLite database
-* SQL table creation
-* Data loading
-* Transaction handling
-
----
-
-### 📊 `insight.py` — Business Insights
-
-Generates analytics using SQL queries:
-
-* Total number of users
-* Users grouped by city
-* Users associated with companies
-* Email domain distribution
-
-This demonstrates **how raw data becomes business intelligence**.
+| Script         | ETL Stage | Responsibility                    |
+| -------------- | --------- | --------------------------------- |
+| `extract.py`   | Extract   | Fetch API data & store raw CSV    |
+| `load.py`      | Load      | Insert validated data into SQLite |
+| `insight.py`   | Analyze   | Generate business insights        |
+| `pipeline.log` | Monitor   | Track execution & errors          |
 
 ---
 
@@ -208,32 +234,26 @@ CREATE TABLE users (
 
 ## 📦 Dependencies
 
-The project uses the following Python libraries:
-
-* `requests`
-* `pandas`
-* `sqlite3` (built-in)
-* `logging` (built-in)
+| Library    | Purpose         |
+| ---------- | --------------- |
+| `requests` | API calls       |
+| `pandas`   | Data processing |
+| `sqlite3`  | Database        |
+| `logging`  | Monitoring      |
 
 ---
 
 ## ✅ Final Outcome
 
-This pipeline produces:
+This project delivers:
 
-* Clean and structured user data
-* A persistent SQLite database
-* Actionable business insights
-* A reusable ETL framework
+* Clean structured datasets
+* SQLite-based persistent storage
+* SQL-driven business insights
+* A reusable ETL pipeline template
 
-This project can be extended for:
-
-* Dashboards
-* ERP systems
-* Data warehouses
-* Real-time pipelines
-Output Link --
-https://drive.google.com/file/d/1I-2IgpGZnJtXhXgJdxb6IwCyTpwM6Bms/view?usp=sharing
+**Output File:**
+[https://drive.google.com/file/d/1I-2IgpGZnJtXhXgJdxb6IwCyTpwM6Bms/view?usp=sharing](https://drive.google.com/file/d/1I-2IgpGZnJtXhXgJdxb6IwCyTpwM6Bms/view?usp=sharing)
 
 ---
 
@@ -243,12 +263,3 @@ Created by **Pragati Singh**
 GitHub: [https://github.com/pragatisingh-sketch](https://github.com/pragatisingh-sketch)
 
 ---
-
-If you want, next I can:
-
-* ✔️ Align this README exactly to **college submission format**
-* ✔️ Add **screenshots section**
-* ✔️ Create **requirements.txt**
-* ✔️ Explain this project orally for **viva / interview**
-
-Just tell me 💪
