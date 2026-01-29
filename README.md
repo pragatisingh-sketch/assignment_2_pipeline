@@ -1,4 +1,9 @@
+# 🚀 A Data Pipeline Project in Python (ETL Pipeline)
 
+This project demonstrates a **complete ETL (Extract, Transform, Load) data pipeline** built using Python.  
+It extracts user data from a public API, processes and validates it, loads it into a SQLite database, and finally generates meaningful business insights.
+
+---
 
 ## 🧾 Table of Contents
 
